@@ -149,7 +149,7 @@ theorem hasSum_straddleWords (t j : ℕ) :
   convert hasSum_sum fun h hh ↦ hasSum_sum (hsum h hh) using 1
   ext ⟨b, d⟩
   have he : (Fin.snocEquiv fun _ : Fin (j + 1) ↦ ℤ) (b, d) = Fin.snoc d b :=
-    funext fun x ↦ Fin.snocEquiv_apply _ _ x
+    Fin.snocEquiv_apply _ _
   simp only [hG, Function.comp_apply, he, sum_ite_eq, mem_rawWords]
   by_cases h2 : ∀ i, 2 ≤ d i
   · obtain ⟨n, hn⟩ : ∃ n : ℕ, ∑ i, d i = n :=

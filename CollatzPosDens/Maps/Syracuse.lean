@@ -47,12 +47,14 @@ theorem collatzAccel_def (x : ℕ) :
 
 /-- Multiplying `S(x)` back by the stripped power of two recovers `3x + 1`. -/
 theorem two_pow_mul_collatzAccel (x : ℕ) :
-    2 ^ padicValNat 2 (3 * x + 1) * collatzAccel x = 3 * x + 1 :=
-  Nat.mul_div_cancel' pow_padicValNat_dvd
+    2 ^ padicValNat 2 (3 * x + 1) * collatzAccel x = 3 * x + 1 := by
+  rw [collatzAccel_def]
+  simp only [Nat.padicValNat_def]
+  exact Nat.mul_div_cancel' (pow_multiplicity_dvd _ _)
 
 /-- The Syracuse map takes odd values. -/
 theorem odd_collatzAccel (x : ℕ) : Odd (collatzAccel x) := by
-  rw [Nat.odd_iff, ← Nat.two_dvd_ne_zero, collatzAccel_def,
+  rw [Nat.odd_iff, ← Nat.two_dvd_ne_zero, collatzAccel_def, Nat.padicValNat_def,
     ← Nat.factorization_def _ Nat.prime_two]
   exact Nat.not_dvd_ordCompl Nat.prime_two (Nat.succ_ne_zero _)
 

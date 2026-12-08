@@ -69,8 +69,9 @@ theorem offlawFloor_le_offlawCdf (D : ℕ) {x : ℝ} (hx : 0 ≤ x) :
       exact absurd h1 (not_le.2 h2)
   have htail : geomMass {u : Word | u.length = D ∧ x < (off u : ℝ)} ≤
       ENNReal.ofReal (7 / (x + 2)) :=
-    (geomMass_mono fun u (hu : u.length = D ∧ x < (off u : ℝ)) =>
-      show u.length = D ∧ x ≤ (off u : ℝ) from ⟨hu.1, hu.2.le⟩).trans
+    (geomMass_mono (U := {u : Word | u.length = D ∧ x < (off u : ℝ)})
+      (V := {u : Word | u.length = D ∧ x ≤ (off u : ℝ)}) (fun u hu =>
+      show u.length = D ∧ x ≤ (off u : ℝ) from ⟨hu.1, hu.2.le⟩)).trans
       (geomMass_offsetTail_le D hx)
   have h1 : 1 ≤ offlawCdf D x + ENNReal.ofReal (7 / (x + 2)) :=
     htot.symm.le.trans (add_le_add_right htail _)

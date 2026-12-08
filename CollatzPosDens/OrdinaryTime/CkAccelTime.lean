@@ -90,7 +90,9 @@ theorem collatzAccelOneWithin_of_mem_sources {t t₁ : ℕ} (ht : 0 < t) (ht₁ 
   subst hxm
   obtain ⟨a, -, ha⟩ := ht₁.two_pow_mul
   have ht₁t : collatzAccel t₁ = t / 2 ^ padicValNat 2 t := by
-    rw [collatzAccel_def, ha, padicValNat.mul (by positivity) ht.ne', padicValNat.prime_pow,
+    rw [collatzAccel_def, ha]
+    simp only [Nat.padicValNat_def]
+    rw [Nat.multiplicity_mul (by positivity) ht.ne', Nat.multiplicity_prime_pow,
       pow_add, Nat.mul_div_mul_left _ _ (by positivity)]
   have hkap := length_fullWord_add_one_le_kappa_mul_log ht₁ ht hn hp
   rw [← hW, selectedPairSource, hsrc, Rat.cast_intCast] at hkap

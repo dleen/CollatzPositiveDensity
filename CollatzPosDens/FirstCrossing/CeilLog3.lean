@@ -106,7 +106,7 @@ theorem two_pow_ceilLog3_lt (j : ℕ) : 2 ^ ceilLog3 j < 2 * 3 ^ j := by
   rcases Nat.eq_zero_or_pos j with rfl | hj
   · simp
   have h1 : 1 < 3 ^ j := Nat.one_lt_pow hj.ne' (by norm_num)
-  have h := Nat.pow_pred_clog_lt_self one_lt_two h1
+  have h := Nat.pow_pred_clog_lt_self 2 h1
   rw [← ceilLog3_eq_clog, Nat.pred_eq_sub_one] at h
   calc 2 ^ ceilLog3 j = 2 * 2 ^ (ceilLog3 j - 1) := by
         rw [← pow_succ', Nat.sub_add_cancel (ceilLog3_pos hj)]

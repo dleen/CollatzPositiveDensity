@@ -115,7 +115,9 @@ theorem geomMass_abs_valSum_take_sub_ge_two_mul_shWidth_le {n t : ℕ} (hn : mxG
     ext w
     simp only [Set.mem_ofPred_eq, List.drop_zero]
     exact ⟨fun ⟨hw, h⟩ => ⟨hw, by simp [hw, htn], h⟩, fun ⟨hw, _, h⟩ => ⟨hw, h⟩⟩
-  rw [hset, geomMass_setOf_block_mem (by omega) (fun u hu => hu.1)]
+  rw [hset, geomMass_setOf_block_mem
+    (E := {u : Word | u.length = t ∧ v ≤ |(u.valSum : ℝ) - 2 * t|})
+    (by omega) (fun u hu => hu.1)]
   refine (geomMass_abs_valSum_sub_ge_le t v hv0.le).trans (ENNReal.ofReal_le_ofReal ?_)
   have hexp := geomMass_abs_valSum_take_sub_ge_two_mul_shWidth_le_exponent hn ht htn
   rw [← hv] at hexp

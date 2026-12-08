@@ -44,7 +44,7 @@ theorem geomMass_setOf_lt_off_le {V : Set Word} (hV : IsPrefixFree V) {h : ℕ}
     (hlen : ∀ v ∈ V, v.length ≤ h) (x : ℝ) :
     geomMass {v ∈ V | x < (off v : ℝ)} ≤
       geomMass {u : Word | u.length = h ∧ x < (off u : ℝ)} := by
-  rw [geomMass_eq_geomMass_setOf_prefix_mem (h := h)
+  rw [geomMass_eq_geomMass_setOf_prefix_mem (V := {v ∈ V | x < (off v : ℝ)}) (h := h)
     (fun a ha b hb hab => hV a ha.1 b hb.1 hab) fun v hv => hlen v hv.1]
   refine geomMass_mono ?_
   rintro u ⟨hu, v, ⟨-, hv⟩, z, rfl⟩

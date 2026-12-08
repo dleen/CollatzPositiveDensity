@@ -99,8 +99,9 @@ theorem seedCandidate_strictMono {s : ℕ} (hs : 0 < s) (hs3 : ¬ 3 ∣ s) :
 `S(𝖼_s(v)) = s / 2^{v₂(s)}`. -/
 theorem collatzAccel_seedCandidate {s : ℕ} (hs : 0 < s) (hs3 : ¬ 3 ∣ s) (v : ℕ) :
     collatzAccel (seedCandidate s v) = s / 2 ^ padicValNat 2 s := by
-  rw [collatzAccel_def, three_mul_seedCandidate_add_one hs hs3,
-    padicValNat.mul (by positivity) hs.ne', padicValNat.prime_pow,
+  rw [collatzAccel_def, three_mul_seedCandidate_add_one hs hs3]
+  simp only [Nat.padicValNat_def]
+  rw [Nat.multiplicity_mul (by positivity) hs.ne', Nat.multiplicity_prime_pow,
     pow_add 2 (seedExponent s + 2 * v), Nat.mul_div_mul_left _ _ (by positivity)]
 
 /-- For `s ≥ 1` with `3 ∤ s`, every class `y ∈ G_q` contains a seed candidate `𝖼_s(v)` with

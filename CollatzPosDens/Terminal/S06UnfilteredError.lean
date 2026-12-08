@@ -193,7 +193,8 @@ theorem abs_markedMassUnfiltered_sub_weightedCentralSum_le {t : ℤ} (hodd : Odd
       linarith
     have hP := finsum_weight_mul_abs_le_Hhist hodd htpos hjN hQb
       (H' := {h ∈ H | u h = u h₀}) (fun h hh => hh.1) (f (u h₀))
-    rw [finsum_mem_eq_finite_toFinset_sum _ (hHfin.subset fun h hh => hh.1)] at hP
+    rw [finsum_mem_eq_finite_toFinset_sum _
+      (hHfin.subset (t := {h ∈ H | u h = u h₀}) (fun h hh => hh.1))] at hP
     have hset : hHfin.toFinset.filter (fun h => u h = u h₀) =
         (hHfin.subset fun h (hh : h ∈ {h ∈ H | u h = u h₀}) => hh.1).toFinset := by
       ext h

@@ -78,7 +78,8 @@ theorem exists_terminalShift (n : ℕ) (X : ℝ) {R : ℝ} (hR : 0 < R) :
 /-- The terminal shift satisfies its defining inequality `X ≤ 2^{u_{n,X}(R)} L_{b_n}(R)`. -/
 theorem le_two_pow_terminalShift_mul (n : ℕ) (X : ℝ) {R : ℝ} (hR : 0 < R) :
     X ≤ 2 ^ terminalShift n X R * lowerScale (scale n) R :=
-  Nat.sInf_mem (exists_terminalShift n X hR)
+  Nat.sInf_mem (s := {u : ℕ | X ≤ 2 ^ u * lowerScale (scale n) R})
+    (exists_terminalShift n X hR)
 
 /-- Minimality: for `u < u_{n,X}(R)` one has `2^u L_{b_n}(R) < X`. -/
 theorem lt_of_lt_terminalShift {n u : ℕ} {X R : ℝ} (hu : u < terminalShift n X R) :

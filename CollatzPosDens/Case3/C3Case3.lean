@@ -291,7 +291,8 @@ theorem c3PaidLaw_mul_ofReal_exp_mul_chQ_le (ι : FIndex) {n : ℕ} {ξ : Residu
       calc E * chQ n ξ (epsStar : ℝ) y ≤ E * K * Qm := by rw [mul_assoc]; exact hEQ
         _ ≤ 1 / PW ι * M * Qm := mul_le_mul_of_nonneg_right h3 hQm
         _ = M * Qm * (1 / PW ι) := by ring
-    · rw [Set.indicator_of_notMem (fun h ↦ haL h.1), mul_zero, zero_add,
+    · rw [Set.indicator_of_notMem (s := trLow ι n ξ e \ trBad ι n e m) (fun h ↦ haL h.1),
+        mul_zero, zero_add,
         ENNReal.ofReal_mul (mul_nonneg hM0 hQm), ← hR_def]
       apply le_of_eq
       ring

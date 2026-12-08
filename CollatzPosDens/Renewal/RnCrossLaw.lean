@@ -159,7 +159,7 @@ private lemma crossLaw_hasSum_hold {k : ℕ} (hk : 1 ≤ k) :
     exact ⟨fun ⟨h, h'⟩ ↦ by rwa [h] at h',
       fun h ↦ ⟨holdWords_sum_eq h, by rwa [holdWords_sum_eq h]⟩⟩
   have hfin : ∀ c ∉ rawWords k y, (holdWords k y).indicator varpiWordWeight c = 0 := fun c hc ↦
-    Set.indicator_of_notMem (fun h ↦ hc (mem_rawWords.2 ⟨h.1, h.2.2.2⟩)) _
+    Set.indicator_of_notMem (s := holdWords k y) (fun h ↦ hc (mem_rawWords.2 ⟨h.1, h.2.2.2⟩)) _
   have hval : ∑' b, (holdWords k y).indicator varpiWordWeight b = holdLaw k y := by
     rw [holdLaw_def, ← _root_.tsum_subtype (holdWords k y)]
   have e : ({b : Fin k → ℤ | ∑ i, b i = y}.indicator fun c ↦ (crossLawHold k).indicator
@@ -344,11 +344,13 @@ private lemma crossLawD_indicator_eq_sum (G r : ℕ) (c : Fin r → ℤ) :
   · obtain ⟨j, hj, hjA, huniq⟩ := crossLaw_existsUnique_A (t := G - 4) c
       (firstPassageWords_two_le hc.1) (by have := hc.2; omega)
     rw [sum_eq_single_of_mem j (mem_range.2 hj) (fun i hi hij ↦ Set.indicator_of_notMem
-      (fun h ↦ hij (huniq i (mem_range.1 hi) h.2)) _), Set.indicator_of_mem
+      (s := crossLawD G r ∩ crossLawA (G - 4) i) (fun h ↦ hij (huniq i (mem_range.1 hi) h.2)) _),
+      Set.indicator_of_mem
       (show c ∈ crossLawD G r ∩ crossLawA (G - 4) j from ⟨hc, hjA⟩),
       Set.indicator_of_mem hc]
   · rw [Set.indicator_of_notMem hc,
-      sum_eq_zero fun j _ ↦ Set.indicator_of_notMem (fun h ↦ hc h.1) _]
+      sum_eq_zero fun j _ ↦ Set.indicator_of_notMem
+        (s := crossLawD G r ∩ crossLawA (G - 4) j) (fun h ↦ hc h.1) _]
 
 /-- The fibre of `crossLawD G r` over the letter sum `ℓ` weighs `F_G(r, ℓ)`. -/
 private lemma crossLaw_firstPassageLaw_eq_tsum {G r : ℕ} (hr : 1 ≤ r) (ℓ : ℤ) :

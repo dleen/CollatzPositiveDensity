@@ -50,11 +50,11 @@ theorem not_pow_succ_dvd_four_pow_sub_one {q c : ℕ} (hc : 0 < c) (hcq : c < 3 
     exact_mod_cast (show ((3 ^ (q + 1) : ℕ) : ℤ) ∣ ((4 ^ c - 1 : ℕ) : ℤ) by
       push_cast [h1.le]
       exact h)
-  have hval : padicValNat 3 (4 ^ c - 1 ^ c) = padicValNat 3 (4 - 1) + padicValNat 3 c :=
-    padicValNat.pow_sub_pow (by decide) (by norm_num) (by norm_num) (by norm_num) hc.ne'
+  have hval : multiplicity 3 (4 ^ c - 1 ^ c) = multiplicity 3 (4 - 1) + multiplicity 3 c :=
+    Nat.multiplicity_pow_sub_pow (by decide) (by norm_num) (by norm_num) (by norm_num) hc.ne'
   norm_num at hval
-  rw [padicValNat_dvd_iff_le (by omega), hval] at hN
-  have hcv : 3 ^ q ∣ c := (pow_dvd_pow 3 (by omega)).trans pow_padicValNat_dvd
+  rw [multiplicity_dvd_iff_le (by omega), hval] at hN
+  have hcv : 3 ^ q ∣ c := (pow_dvd_pow 3 (by omega)).trans (pow_multiplicity_dvd _ _)
   exact absurd (Nat.le_of_dvd hc hcv) (by omega)
 
 /-- **Repunit residues.** Let `c ≡ 1 (mod 3)`. For all `a q : ℕ` and every integer `y` there

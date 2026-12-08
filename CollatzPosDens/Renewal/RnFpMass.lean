@@ -70,7 +70,7 @@ private lemma firstPassageLaw_ofReal_eq (s : ℕ)
       holdLaw h.1.1.toNat h.1.2 := by
     have hg : Summable (Set.indicator bkPoints fun p : ℤ × ℤ ↦ holdLaw p.1.toNat p.2) :=
       summable_subtype_iff_indicator.1 hasSum_holdLaw_bkPoints.summable
-    refine (hg.subtype {h : ℤ × ℤ | h ∈ bkPoints ∧ 1 ≤ bkL h ∧ bkL h ≤ s}).congr fun h ↦ ?_
+    refine (hg.subtype (fun h : ℤ × ℤ => h ∈ bkPoints ∧ 1 ≤ bkL h ∧ bkL h ≤ s)).congr fun h ↦ ?_
     simp [Set.indicator_of_mem h.2.1]
   have hsum : Summable fun h : {h : ℤ × ℤ // h ∈ bkPoints ∧ 1 ≤ bkL h ∧ bkL h ≤ s} ↦
       holdLaw h.1.1.toNat h.1.2 * firstPassageLaw (s - bkL h) (x - h) := by

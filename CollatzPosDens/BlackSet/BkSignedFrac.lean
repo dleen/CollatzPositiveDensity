@@ -6,7 +6,8 @@ Authors: Axiom Math
 module
 
 public import Mathlib.Data.ZMod.ValMinAbs
-public import Mathlib.Basic.Real.Basic
+public import Mathlib.Data.Real.Basic
+public import Mathlib.Tactic.Linarith
 public import Mathlib.Order.Interval.Set.Defs
 public import CollatzPosDens.Attr
 

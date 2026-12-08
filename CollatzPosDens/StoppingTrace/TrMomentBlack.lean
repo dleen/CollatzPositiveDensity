@@ -172,7 +172,9 @@ theorem sum_range_tsum_indicator_eq_tsum {N : ℕ} (E : Set (List (List ℤ × �
         · by_cases hq : u.length = q
           · rw [Set.indicator_of_mem (show u ∈ {u : List (List ℤ × ℤ) | u.length = q ∧
               ∀ b ∈ u, b.2 ∈ ({4, 5} : Set ℤ)} from ⟨hq, (hE u hu).2⟩), ite_eq_left hq]
-          · rw [Set.indicator_of_notMem (fun h => hq h.1), ite_eq_right hq]
+          · rw [Set.indicator_of_notMem
+              (s := {u : List (List ℤ × ℤ) | u.length = q ∧ ∀ b ∈ u, b.2 ∈ ({4, 5} : Set ℤ)})
+              (fun h => hq h.1), ite_eq_right hq]
         · simp [hu]
   rw [Finset.sum_congr rfl fun q _ => hS q,
     ← Summable.tsum_finsetSum (fun _ _ => ENNReal.summable)]

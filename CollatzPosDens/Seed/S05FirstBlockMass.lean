@@ -102,7 +102,7 @@ theorem sub_lt_geomMass_setOf_mem_centralFamily_off_le :
       exact hv' hv
     exact (congrArg geomMass hCeq).trans (geomMass_union hdisj)
   have hB : geomMass B ≤ geomMass Ac := by
-    rw [geomMass_eq_geomMass_setOf_prefix_mem (h := h)
+    rw [geomMass_eq_geomMass_setOf_prefix_mem (V := B) (h := h)
       (fun a ha b hb' hab => isPrefixFree_firstCrossing _ _ _ a (hsub ha.1) b (hsub hb'.1) hab)
       fun v hv => length_le_hb_of_mem_firstCrossing (hsub hv.1)]
     refine geomMass_mono ?_

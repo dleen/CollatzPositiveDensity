@@ -618,7 +618,8 @@ theorem tsum_trFreshLaw_trEStar_lt (ι : FIndex) (hξ : IsResidueUnit ξ) {Δ : 
       have h' := (Rat.cast_le (K := ℝ)).2 h
       push_cast at h'
       exact h'
-    refine (hclass i hi.le _ _ (fun a ha ↦ ha.1) hD (fun a ha ↦ ha.2.1)).trans ?_
+    refine (hclass i hi.le {x : ℕ × ℤ | (x.1 : ℤ) ∈ U} (Li i)
+      (fun a ha ↦ ha.1) hD (fun a ha ↦ ha.2.1)).trans ?_
     gcongr
     refine le_trans ?_ (BkBlack.tsum_tsum_c3GoodMarginal_c3AnchorCols_le ι hblack hξ heP hωZ hω34 Δ
       (schedule ι i) (by exact_mod_cast sStar_pos ι i) hBA)

@@ -57,6 +57,6 @@ theorem positive_density_collatz_and_collatzAccel_reaches_of_coprime_six
   have ht2 : ¬ 2 ∣ t := fun h =>
     absurd (Nat.dvd_gcd h (by norm_num : 2 ∣ 6)) (by rw [ht]; norm_num)
   have hodd : t / 2 ^ padicValNat 2 t = t := by
-    rw [padicValNat.eq_zero_of_not_dvd ht2, pow_zero, Nat.div_one]
+    rw [Nat.padicValNat_def, multiplicity_eq_zero_of_not_dvd ht2, pow_zero, Nat.div_one]
   have h := positive_density_collatz_and_collatzAccel_reaches_of_not_three_dvd ht3 N
   rwa [hodd] at h

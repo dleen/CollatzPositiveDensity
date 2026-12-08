@@ -12,12 +12,12 @@ maxSynthPendingDepth = 3
 # mechanically-enforceable half of the style rules enforced from now on.
 weak.linter.mathlibStandardSet = true
 
-# The Mathlib pin matches `lean-toolchain` (leanprover/lean4:v4.35.0-rc2). Bump the two in ONE
+# The Mathlib pin matches `lean-toolchain` (leanprover/lean4:v4.36.0). Bump the two in ONE
 # commit, then regenerate `lake-manifest.json` and re-provision Axile.
 [[require]]
 name = "mathlib"
 scope = "leanprover-community"
-rev = "v4.35.0-rc2"
+rev = "v4.36.0"
 
 [[lean_lib]]
 name = "CollatzPosDens"

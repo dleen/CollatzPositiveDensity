@@ -47,8 +47,9 @@ theorem collatzAccel_eq_of_three_mul_add_one_eq {x y a : ℕ} (h : 3 * x + 1 = 2
     (hy : Odd y) : collatzAccel x = y := by
   have hy0 : y ≠ 0 := hy.pos.ne'
   have hv : padicValNat 2 (3 * x + 1) = a := by
-    rw [h, padicValNat.mul (pow_ne_zero _ two_ne_zero) hy0, padicValNat.prime_pow,
-      padicValNat.eq_zero_of_not_dvd (Nat.two_dvd_ne_zero.mpr (Nat.odd_iff.mp hy)), add_zero]
+    rw [Nat.padicValNat_def, h, Nat.multiplicity_mul (pow_ne_zero _ two_ne_zero) hy0,
+      Nat.multiplicity_prime_pow,
+      multiplicity_eq_zero_of_not_dvd (Nat.two_dvd_ne_zero.mpr (Nat.odd_iff.mp hy)), add_zero]
   rw [collatzAccel_def, hv, h, Nat.mul_div_cancel_left _ (pow_pos two_pos _)]
 
 /-- If `R` is a positive odd integer and `w` is admissible from `R`, then for `i < |w|` the term

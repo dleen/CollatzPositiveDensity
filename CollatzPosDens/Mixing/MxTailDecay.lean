@@ -101,7 +101,7 @@ theorem norm_refLawDft_le_of_not_dvd (ι : FIndex) {T a : ℕ} (haT : a ≤ T) (
     ‖refLawDft T ω‖ ≤ ((DF ι : ℝ) / ((T + 1 - a : ℕ) : ℝ)) ^ (Aexp ι : ℝ) := by
   have hω0 : ω.val ≠ 0 := fun h => hω (h ▸ dvd_zero _)
   obtain ⟨j, hj1, hj2⟩ : ∃ j, 3 ^ j ∣ ω.val ∧ ¬ 3 ^ (j + 1) ∣ ω.val :=
-    ⟨padicValNat 3 ω.val, pow_padicValNat_dvd, pow_succ_padicValNat_not_dvd hω0⟩
+    ⟨multiplicity 3 ω.val, pow_multiplicity_dvd _ _, pow_succ_multiplicity_not_dvd hω0⟩
   have hja : j < a := not_le.1 fun h => hω ((pow_dvd_pow 3 h).trans hj1)
   obtain ⟨η₀, hη₀⟩ := hj1
   have h3η : ¬ 3 ∣ η₀ := by

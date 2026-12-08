@@ -265,10 +265,10 @@ private lemma tsum_split_eq_tsum_indicator (s : ℕ) (G : ℤ × ℤ → ℝ≥0
         {h : ℤ × ℤ | h ∈ bkPoints ∧ 1 ≤ bkL h ∧ bkL h ≤ s}.indicator G p) := by
   have e₁ : (∑' h : {h : ℤ × ℤ // h ∈ bkPoints ∧ (s : ℤ) < bkL h}, G h) =
       ∑' p, {h : ℤ × ℤ | h ∈ bkPoints ∧ (s : ℤ) < bkL h}.indicator G p :=
-    tsum_subtype _ G
+    tsum_subtype {h : ℤ × ℤ | h ∈ bkPoints ∧ (s : ℤ) < bkL h} G
   have e₂ : (∑' h : {h : ℤ × ℤ // h ∈ bkPoints ∧ 1 ≤ bkL h ∧ bkL h ≤ s}, G h) =
       ∑' p, {h : ℤ × ℤ | h ∈ bkPoints ∧ 1 ≤ bkL h ∧ bkL h ≤ s}.indicator G p :=
-    tsum_subtype _ G
+    tsum_subtype {h : ℤ × ℤ | h ∈ bkPoints ∧ 1 ≤ bkL h ∧ bkL h ≤ s} G
   rw [e₁, e₂, ENNReal.tsum_add]
 
 /-- The two parts `l(h) > s` and `1 ≤ l(h) ≤ s` of a sum over `𝒫` are at most the whole sum. -/

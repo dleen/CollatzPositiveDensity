@@ -138,8 +138,8 @@ theorem one_sub_geomMass_deficitWindow_le {u K w : ℕ} (hw : 1000 ≤ w) (hwu :
         · exact geomMass_mono hE₁
         · exact geomMass_mono hE₂
     _ = geomMass M + geomMass L + 2⁻¹ ^ (K + 1) := by
-        rw [geomMass_setOf_take_mem hnh (fun x hx => hx.1),
-          geomMass_setOf_take_mem hnh (fun x hx => hx.1)]
+        rw [geomMass_setOf_take_mem (E := M) hnh (fun x hx => hx.1),
+          geomMass_setOf_take_mem (E := L) hnh (fun x hx => hx.1)]
     _ ≤ ENNReal.ofReal (exp (-2 * v0 ^ 2 / (9 * ((u : ℝ) + w)))) +
           ENNReal.ofReal (exp (-2 * v0 ^ 2 / (9 * ((u : ℝ) + w)))) + 2⁻¹ ^ (K + 1) := by
         gcongr

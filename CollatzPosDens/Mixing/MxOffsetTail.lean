@@ -60,7 +60,8 @@ theorem le_off_cons_iff (a : ℕ+) (v : Word) (x : ℝ) :
 /-- The words of length `n` have geometric mass at most `1`, so any set of them has mass `≤ 1`. -/
 theorem geomMass_setOf_length_and_le_one (n : ℕ) (P : Word → Prop) :
     geomMass {w : Word | w.length = n ∧ P w} ≤ 1 :=
-  (geomMass_mono fun _ hw => hw.1).trans (geomMass_setOf_length_eq n).le
+  (geomMass_mono (U := {w : Word | w.length = n ∧ P w})
+    (V := {w : Word | w.length = n}) (fun _ hw => hw.1)).trans (geomMass_setOf_length_eq n).le
 
 /-- The only word of length `0` is `[]`, so no word of length `0` has offset at least `x > 0`. -/
 theorem geomMass_setOf_length_zero_and_le_off {x : ℝ} (hx : 0 < x) :

@@ -101,7 +101,8 @@ theorem geomMass_centralFamily_sub_le_geomMass_setOf_off_le (i : ℕ) :
     rw [← Rat.cast_natCast (α := ℝ), Rat.cast_le]
   rw [hS]
   have hfin : geomMass {v ∈ C | (off v : ℝ) ≤ (offsetCap : ℝ)} ≠ ⊤ :=
-    ((geomMass_mono fun v hv => hv.1).trans (geomMass_le_one_of_isPrefixFree hV hlen)).trans_lt
+    ((geomMass_mono (U := {v ∈ C | (off v : ℝ) ≤ (offsetCap : ℝ)})
+      (V := C) (fun v hv => hv.1)).trans (geomMass_le_one_of_isPrefixFree hV hlen)).trans_lt
       ENNReal.one_lt_top |>.ne
   have h7 : 0 ≤ 7 / ((offsetCap : ℝ) + 2) := by positivity
   have := ENNReal.toReal_mono (ENNReal.add_ne_top.2 ⟨hfin, ENNReal.ofReal_ne_top⟩) key

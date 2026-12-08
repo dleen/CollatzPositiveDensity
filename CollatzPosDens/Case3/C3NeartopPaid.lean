@@ -99,7 +99,7 @@ private lemma c3NeartopPaid_hor_tail {ω m : ℕ} (hm : 2 ^ 42 ≤ m) (hωm : ω
   set F : ℤ × ℤ → ℝ := fun x ↦ firstPassageLaw ω x with hF
   have hF0 : ∀ x, 0 ≤ F x := fun x ↦ firstPassageLaw_nonneg _ _
   have hsum : Summable fun r : S ↦ ∑' ℓ : ℤ, F ((r : ℤ), ℓ) :=
-    (summable_firstPassageLaw ω).prod.subtype S
+    (summable_firstPassageLaw ω).prod.subtype (· ∈ S)
   have hreal : ∑' r : S, ∑' ℓ : ℤ, F ((r : ℤ), ℓ) ≤ 6 * exp (-((m : ℝ) / 2 ^ 26)) := by
     have hx : exp (-(u / 256)) ≤ exp (-((m : ℝ) / 2 ^ 26)) :=
       exp_le_exp.2 (by rw [hu]; have : (0 : ℝ) ≤ m := by positivity

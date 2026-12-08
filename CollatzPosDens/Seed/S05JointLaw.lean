@@ -77,7 +77,9 @@ theorem sum_jointLaw (D q : ℕ) (x : ℝ) :
   rw [Finset.sum_eq_single (prefixResidue q u)]
   · simp only [Set.indicator_apply, Set.mem_ofPred_eq, and_true]
   · intro r _ hr
-    exact Set.indicator_of_notMem (fun h => hr h.2.2.symm) _
+    apply Set.indicator_of_notMem
+    rintro ⟨-, -, h⟩
+    exact hr h.symm
   · exact fun h => absurd (Finset.mem_univ _) h
 
 end CollatzPosDens
